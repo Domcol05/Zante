@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Piano Viaggio Zante 2026</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'zante-blue': '#006994',
+                        'zante-light': '#E0F7FA',
+                        'sand': '#F5E6CA',
+                        'warm-white': '#FDFBF7',
+                        'text-dark': '#2D3748',
+                        'accent-orange': '#ED8936'
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        header: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2D3748;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        /* Custom scrollbar for mobile tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Fix for iOS momentum scrolling */
+        .overflow-touch {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-plane-departure text-zante-blue text-xl"></i>
+                <h1 class="font-header text-lg md:text-xl font-bold text-zante-blue tracking-tight">Zante 2026</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-bold text-gray-500 uppercase tracking-tighter">
+                <a href="#logistics" class="hover:text-zante-blue transition">Logistica</a>
+                <a href="#prices" class="hover:text-zante-blue transition">Prezzi</a>
+                <a href="#accommodations" class="hover:text-zante-blue transition">Alloggi</a>
+            </nav>
+            <div class="md:hidden text-zante-blue">
+                <i class="fas fa-bars text-xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-6 space-y-8 md:space-y-12">
+
+        <!-- Logistics Section -->
+        <section id="logistics" class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto px-2">
+                <h2 class="font-header text-2xl md:text-4xl font-extrabold mb-2 text-gray-800">Napoli <span class="text-zante-blue">➔</span> Zante</h2>
+                <p class="text-sm md:text-base text-gray-500 font-medium">Viaggio di gruppo • 27 Agosto – 2 Settembre 2026</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="glass-card rounded-2xl p-5 text-center flex flex-col items-center justify-center">
+                    <div class="w-10 h-10 bg-zante-light rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-calendar-alt text-zante-blue"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-400 uppercase tracking-widest">Partenza</h3>
+                    <p class="text-gray-800 font-bold">Giovedì 27 Ago</p>
+                    <div id="countdown" class="mt-2 text-xs font-bold text-accent-orange bg-orange-50 px-2 py-0.5 rounded-full">Caricamento...</div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 text-center flex flex-col items-center justify-center border-b-4 border-zante-blue">
+                    <div class="w-10 h-10 bg-zante-light rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-motorcycle text-zante-blue"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-400 uppercase tracking-widest">Mezzo</h3>
+                    <p class="text-gray-800 font-bold">Scooter 125cc</p>
+                    <p class="text-[10px] text-gray-400 font-medium mt-1 uppercase">Necessaria Patente A1/B</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 text-center flex flex-col items-center justify-center">
+                    <div class="w-10 h-10 bg-zante-light rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-users text-zante-blue"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-400 uppercase tracking-widest">Team</h3>
+                    <p class="text-gray-800 font-bold">6 Persone</p>
+                    <span class="text-[10px] bg-zante-light text-zante-blue font-bold px-2 py-0.5 rounded-full mt-2">COSTI ÷ 6</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Comparison Section -->
+        <section id="prices" class="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 md:p-8">
+            <div class="mb-5">
+                <h2 class="font-header text-xl font-bold text-gray-800 mb-1">Confronto Budget</h2>
+                <p class="text-xs text-gray-500 font-medium italic">Prenotazioni bloccate con cancellazione gratuita.</p>
+            </div>
+
+            <div class="overflow-x-auto no-scrollbar overflow-touch">
+                <table class="w-full text-left border-collapse min-w-[500px]">
+                    <thead>
+                        <tr class="border-b border-gray-50">
+                            <th class="py-3 px-2 text-[10px] font-black text-gray-400 uppercase tracking-wider">Alloggio</th>
+                            <th class="py-3 px-2 text-[10px] font-black text-gray-400 uppercase tracking-wider text-center">Totale (€)</th>
+                            <th class="py-3 px-2 text-[10px] font-black text-gray-400 uppercase tracking-wider text-center">x Persona</th>
+                            <th class="py-3 px-2 text-[10px] font-black text-gray-400 uppercase tracking-wider">Stato</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricing-body" class="text-sm">
+                        <!-- Dynamic pricing rows -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Accommodations Section -->
+        <section id="accommodations" class="space-y-4">
+            <h2 class="font-header text-xl font-bold text-gray-800 px-1">Dettagli Strutture</h2>
+            
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Mobile Slider Navigation -->
+                <div class="flex flex-row md:flex-col gap-2 overflow-x-auto no-scrollbar overflow-touch md:w-1/3 py-1">
+                    <button onclick="showHotel(0)" id="btn-hotel-0" class="hotel-btn whitespace-nowrap md:whitespace-normal flex-shrink-0 text-left px-4 py-3 rounded-2xl hover:bg-gray-100 transition border-2 border-transparent focus:outline-none text-xs font-bold">
+                        Zante Escape Suites
+                    </button>
+                    <button onclick="showHotel(1)" id="btn-hotel-1" class="hotel-btn whitespace-nowrap md:whitespace-normal flex-shrink-0 text-left px-4 py-3 rounded-2xl hover:bg-gray-100 transition border-2 border-transparent focus:outline-none text-xs font-bold">
+                        Ionian Serenity House
+                    </button>
+                    <button onclick="showHotel(2)" id="btn-hotel-2" class="hotel-btn whitespace-nowrap md:whitespace-normal flex-shrink-0 text-left px-4 py-3 rounded-2xl hover:bg-gray-100 transition border-2 border-transparent focus:outline-none text-xs font-bold">
+                        Paradise Apartments
+                    </button>
+                </div>
+
+                <!-- Info Box -->
+                <div class="flex-1 bg-white rounded-3xl p-6 shadow-sm border border-gray-50">
+                    <div id="hotel-content" class="min-h-[220px]">
+                        <!-- Content injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Itinerary & Tools -->
+        <section id="itinerary" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Itinerary -->
+            <div class="lg:col-span-2 space-y-4">
+                <h2 class="font-header text-xl font-bold text-gray-800 px-1">Programma</h2>
+                <div class="space-y-3" id="itinerary-list">
+                    <!-- Itinerary items injected via JS -->
+                </div>
+            </div>
+
+            <!-- Side Tools -->
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="font-header text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">Utility Viaggio</h3>
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <a href="https://www.google.com/maps/search/Zante+beaches" target="_blank" class="flex flex-col items-center p-4 bg-zante-light/30 rounded-2xl hover:bg-zante-blue hover:text-white transition group">
+                            <i class="fas fa-map-marked-alt text-zante-blue group-hover:text-white mb-1"></i>
+                            <span class="text-[10px] font-bold uppercase">Spiagge</span>
+                        </a>
+                        <a href="https://translate.google.com/?sl=it&tl=el" target="_blank" class="flex flex-col items-center p-4 bg-zante-light/30 rounded-2xl hover:bg-zante-blue hover:text-white transition group">
+                            <i class="fas fa-language text-zante-blue group-hover:text-white mb-1"></i>
+                            <span class="text-[10px] font-bold uppercase">Greektalk</span>
+                        </a>
+                        <a href="tel:112" class="flex flex-col items-center p-4 bg-red-50 rounded-2xl text-red-600 hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-phone-alt mb-1"></i>
+                            <span class="text-[10px] font-bold uppercase">SOS 112</span>
+                        </a>
+                        <a href="https://www.google.com/search?q=meteo+zante" target="_blank" class="flex flex-col items-center p-4 bg-orange-50 rounded-2xl text-orange-600 hover:bg-orange-600 hover:text-white transition">
+                            <i class="fas fa-cloud-sun mb-1"></i>
+                            <span class="text-[10px] font-bold uppercase">Meteo</span>
+                        </a>
+                    </div>
+                    
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                        <h4 class="text-[10px] font-black text-gray-400 uppercase mb-2">Focus Scooter 125</h4>
+                        <ul class="text-[11px] space-y-2 text-gray-600 font-medium">
+                            <li class="flex items-center"><i class="fas fa-gas-pump w-5 text-zante-blue"></i> Prezzo medio benzina: 1,75€ - 1,95€ </li>
+                            <li class="flex items-center"><i class="fas fa-id-card w-5 text-zante-blue"></i> Patente B/A1</li>
+                            <li class="flex items-center"><i class="fas fa-shield-halved w-5 text-red-500"></i> Casco Obbligatorio</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-zante-blue text-white p-6 rounded-3xl shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-10 text-8xl rotate-12">
+                        <i class="fas fa-anchor"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-4 border-b border-white/20 pb-2">Task Gruppo</h3>
+                    <div class="space-y-3 relative z-10">
+                        <label class="flex items-center space-x-3 text-sm cursor-pointer">
+                            <input type="checkbox" checked class="w-4 h-4 rounded border-none bg-white/20 text-orange-400 focus:ring-0">
+                            <span class="font-medium">Alloggi bloccati</span>
+                        </label>
+                        <label class="flex items-center space-x-3 text-sm cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-none bg-white/20 text-orange-400 focus:ring-0">
+                            <span class="font-medium">Conferma Patenti</span>
+                        </label>
+                        <label class="flex items-center space-x-3 text-sm cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-none bg-white/20 text-orange-400 focus:ring-0">
+                            <span class="font-medium">Assicurazione Sanitaria</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-10 text-center">
+        <p class="text-[10px] font-black text-zante-blue uppercase tracking-[0.3em] mb-2">Zante 2026 Experience</p>
+        <p class="text-xs text-gray-400">Organizzato con precisione ingegneristica • Napoli ➔ ZTH</p>
+    </footer>
+
+    <script>
+        const tripData = {
+            accommodations: [
+                {
+                    id: 0,
+                    name: "Zante Escape Suites",
+                    zone: "Vicino Aeroporto",
+                    desc: "Suite moderne ed eleganti. Ottima base logistica all'arrivo.",
+                    link: "https://www.booking.com/Share-oo1W2K",
+                    mapLink: "https://maps.app.goo.gl/u7WtE5B91rTptHg16",
+                    features: ["Design Moderno", "Comodo Arrivo", "Un solo bagno"],
+                    price: 1181
+                },
+                {
+                    id: 1,
+                    name: "Ionian Serenity House",
+                    zone: "Zante Town (Kipoi)",
+                    desc: "Atmosfera autentica a pochi passi dal centro storico.",
+                    link: "https://www.booking.com/hotel/gr/ionian-serenity-house.it.html",
+                    mapLink: "https://maps.app.goo.gl/rJa9gfrYnBdTvL9y8",
+                    features: ["Vicino Centro", "Giardino", "Supermercato 30m"],
+                    price: 1176
+                },
+                {
+                    id: 2,
+                    name: "Paradise Apartments",
+                    zone: "Zona Paradise Beach",
+                    desc: "La scelta migliore per chi vuole il mare a portata di mano.",
+                    link: "https://www.booking.com/Share-iTtRx9g",
+                    mapLink: "https://maps.app.goo.gl/HU1EWHiBzFwY5ReA7",
+                    features: ["Due Bagni", "Piscina", "Ideale per Gruppi"],
+                    price: 1372
+                }
+            ],
+            itinerary: [
+                { date: "27 Ago", title: "Arrival & Wheels", location: "Zante Town", icon: "fa-plane-arrival", detail: "Ritiro Scooter 125, check-in e prima Gyros Dinner." },
+                { date: "28 Ago", title: "Shipwreck Day", location: "Navagio Beach", icon: "fa-anchor", detail: "Tour in barca e viewpoint scogliera. Uno dei 'must' mondiali." },
+                { date: "29 Ago", title: "Turtle Watch", location: "Marathonisi", icon: "fa-water", detail: "Isola delle Tartarughe e bagni nel Parco Marino." },
+                { date: "30 Ago", title: "Wild South", location: "Porto Limnionas", icon: "fa-mountain", detail: "Fjordi rocciosi e acque blu cobalto nel sud-ovest." },
+                { date: "31 Ago", title: "Cave Explorer", location: "Blue Caves", icon: "fa-gem", detail: "Grotte Azzurre e snorkeling estremo nel nord." },
+                { date: "01 Set", title: "Sulphur Spa", location: "Xigia Beach", icon: "fa-spa", detail: "Sorgenti termali naturali e shopping souvenir a Zante Town." },
+                { date: "02 Set", title: "Last Dip & NAP", location: "ZTH Airport", icon: "fa-plane-departure", detail: "Riconsegna mezzi e volo di rientro per Napoli." }
+            ]
+        };
+
+        function updateCountdown() {
+            const departure = new Date("2026-08-27").getTime();
+            const now = new Date().getTime();
+            const diff = departure - now;
+            const target = document.getElementById("countdown");
+            if (diff < 0) { target.innerText = "Siete a Zante!"; return; }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            target.innerText = `- ${days} GIORNI`;
+        }
+
+        function renderPricing() {
+            const body = document.getElementById("pricing-body");
+            body.innerHTML = tripData.accommodations.map(hotel => `
+                <tr class="border-b border-gray-50/50 hover:bg-gray-50/50 transition">
+                    <td class="py-4 px-2 font-bold text-gray-700">${hotel.name}</td>
+                    <td class="py-4 px-2 text-center">
+                        <input type="number" value="${hotel.price}" 
+                            class="w-16 border-b-2 border-transparent hover:border-zante-light focus:border-zante-blue bg-transparent text-center font-bold outline-none"
+                            onchange="updatePrice(this, ${hotel.id})">
+                    </td>
+                    <td class="py-4 px-2 font-black text-zante-blue text-center">
+                        <span id="pp-${hotel.id}">${(hotel.price / 6).toFixed(2)}</span>€
+                    </td>
+                    <td class="py-4 px-2">
+                        <span class="text-[8px] sm:text-[9px] bg-green-100 text-green-700 px-2 py-1 rounded-full font-black uppercase tracking-tighter whitespace-nowrap">FREE CANCEL</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        window.updatePrice = (input, id) => {
+            const val = parseFloat(input.value) || 0;
+            document.getElementById(`pp-${id}`).innerText = (val / 6).toFixed(2);
+        };
+
+        window.showHotel = (index) => {
+            const hotel = tripData.accommodations[index];
+            const content = document.getElementById("hotel-content");
+            
+            document.querySelectorAll('.hotel-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('bg-zante-blue', 'text-white', 'shadow-md', 'border-zante-blue');
+                    btn.classList.remove('hover:bg-gray-100', 'text-gray-500');
+                } else {
+                    btn.classList.remove('bg-zante-blue', 'text-white', 'shadow-md', 'border-zante-blue');
+                    btn.classList.add('hover:bg-gray-100', 'text-gray-500');
+                }
+            });
+
+            content.innerHTML = `
+                <div class="animate-fade-in space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-black text-gray-800 tracking-tight leading-tight">${hotel.name}</h3>
+                            <p class="text-[10px] text-zante-blue font-black uppercase tracking-widest mt-1">${hotel.zone}</p>
+                        </div>
+                        <a href="${hotel.link}" target="_blank" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition">
+                            <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                    </div>
+                    <p class="text-sm text-gray-500 leading-relaxed font-medium italic">"${hotel.desc}"</p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                            <h4 class="text-[9px] font-black text-gray-300 uppercase mb-2">Highlights</h4>
+                            <ul class="text-[11px] space-y-1 font-bold text-gray-600">
+                                ${hotel.features.map(f => `<li><i class="fas fa-star text-orange-400 mr-1"></i>${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="bg-zante-light/20 p-3 rounded-2xl border border-zante-light flex flex-col items-center justify-center cursor-pointer hover:bg-zante-light/40 transition" 
+                             onclick="window.open('${hotel.mapLink}', '_blank')">
+                            <i class="fas fa-location-dot text-zante-blue text-xl mb-1"></i>
+                            <span class="text-[10px] font-black uppercase tracking-tighter">Mappa Esatta</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderItinerary() {
+            const list = document.getElementById("itinerary-list");
+            list.innerHTML = tripData.itinerary.map((item, idx) => `
+                <div class="bg-white p-4 rounded-2xl border border-gray-50 shadow-sm hover:border-zante-blue transition-all cursor-pointer group" onclick="this.querySelector('.det').classList.toggle('hidden')">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gray-50 group-hover:bg-zante-blue transition text-gray-400 group-hover:text-white px-3 py-1.5 rounded-xl font-black text-[10px] whitespace-nowrap">
+                            ${item.date}
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-sm text-gray-700 group-hover:text-zante-blue transition">${item.title}</h4>
+                                <i class="fas ${item.icon} text-gray-200 group-hover:text-zante-blue/30 text-xs"></i>
+                            </div>
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-tight">${item.location}</p>
+                            <div class="det hidden mt-3 pt-3 border-t border-gray-50 text-xs text-gray-500 font-medium leading-relaxed animate-fade-in">
+                                ${item.detail}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCountdown();
+            renderPricing();
+            renderItinerary();
+            showHotel(1);
+            setInterval(updateCountdown, 1000 * 60 * 60); // Aggiorna ogni ora
+        });
+    </script>
+</body>
+</html>
